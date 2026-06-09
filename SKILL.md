@@ -174,14 +174,15 @@ pikarama schedules list <group-id> --json
 pikarama schedules create <group-id> \
   --topic <topic-id> \
   --name "Friday Lunch" \
-  --cron "0 10 * * 5" \
+  --rrule "FREQ=WEEKLY;BYDAY=FR;BYHOUR=10;BYMINUTE=0;BYSECOND=0" \
+  --timezone Europe/Prague \
   --submission 60 \
   --voting 30 \
   --json
 pikarama schedules delete <group-id> <schedule-id>
 ```
 
-The schedule cron expression is `minute hour * * day-of-week`. The schedule create command also accepts the alias `pikarama schedule create ...`.
+RRULE expressions must include a single `BYHOUR` and `BYMINUTE`. Add `--dtstart <isoDate>` when the schedule needs an explicit first-occurrence seed. The schedule create command also accepts the alias `pikarama schedule create ...`.
 
 ## Agent Workflows
 
